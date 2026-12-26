@@ -64,13 +64,13 @@ detection-as-code-lab/
 
 ## Testing and Validation
 
-Four simulated JSON event fixtures are used for positive and negative detection testing.
+Six simulated JSON event fixtures are used for positive and negative detection testing.
 
 Run Python tests:
 ```bash
 python -m pytest tests/ -v
 ```
-Result: **6 tests passed.**
+Result: **9 tests passed.**
 
 Validate Sigma rules:
 ```bash
@@ -97,12 +97,12 @@ Latest verified CI run: All checks passed.
 - Host: macOS on Apple Silicon.
 - SIEM server: Ubuntu VM running in VirtualBox.
 - Wazuh components: Manager, Indexer, and Dashboard.
-- Windows endpoint enrollment: Pending.
+- Windows endpoint enrollment: Completed; agent 001 is Active.
 
 ## Limitations and Future Work
 - Test events are simulated JSON fixtures, not captured production telemetry.
 - Python tests use a custom evaluator, not a full Sigma execution engine.
-- Live Windows endpoint enrollment is pending.
+- Windows endpoint enrollment is complete; live event ingestion remains unverified.
 - Live Wazuh event ingestion and end-to-end detection validation are pending.
 - Additional detection rules and testing scenarios will be developed.
 

@@ -56,10 +56,14 @@
 - Latest implementation commit: `2eb267f`
 - Branch: `main`.
 
-## Windows VM Blocker
-- Windows 11 ARM64 guest did not obtain a working Ethernet connection.
-- VirtualBox network adapter driver issues prevented connectivity testing.
-- Live Wazuh agent enrollment remains pending.
+## Wazuh Integration Status
+
+- Wazuh Manager, Indexer and Dashboard are installed on the Ubuntu VM.
+- Windows endpoint agent 001 is enrolled and Active.
+- Windows Application, Security and System event channels are configured on the agent.
+- Test Windows Application events were created and verified in Windows Event Viewer.
+- Successful ingestion of those specific test events into Wazuh has not been confirmed.
+- End-to-end detection through Wazuh remains pending.
 
 ## Limitations
 - Event fixtures are manually created simulated JSON data.
@@ -74,3 +78,15 @@
 - Test detection using actual Windows telemetry.
 - Integrate and validate detections in Wazuh.
 - Expand detection coverage.
+## Day 1 Final Status
+
+- Python environment and project structure: Completed.
+- Three Sigma detection rules: Present.
+- Positive and negative test fixtures: Present.
+- Automated tests: 9 passed.
+- GitHub Actions CI: Previously verified successful.
+- MITRE ATT&CK mappings: Present and validated.
+- GitHub repository: Synced; working tree was clean.
+- Wazuh server and Windows agent setup: Completed.
+- Live Windows event ingestion and end-to-end Wazuh detection: Pending verification.
+- Final screenshots/evidence: Pending.
