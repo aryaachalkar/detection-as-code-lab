@@ -1,66 +1,104 @@
 # Detection as Code Lab
 
-A cybersecurity detection engineering project focused on Windows threat detection, Sigma rules, MITRE ATT&CK mapping, automated testing, and Wazuh SIEM integration.
+A cybersecurity detection engineering project focused on Windows threat detection using Sigma rules, Python testing, MITRE ATT&CK mapping, GitHub Actions CI, and Wazuh SIEM.
 
-## Project Status
+## Project Objectives
+- Develop reusable Sigma detection rules for Windows threats.
+- Map detections to MITRE ATT&CK techniques.
+- Test detection logic using simulated security events.
+- Automate validation through GitHub Actions.
+- Work towards integrating detections with Wazuh SIEM.
 
+## Implemented Detection Rules
 
-- Day 1 baseline: Completed
-- Local Python tests: 3/3 passing
-- GitHub Actions CI: Passing
-- PowerShell Encoded Command detection: Implemented
-- MITRE ATT&CK mapping: T1059.001
-- Live Windows agent enrollment: Pending
-- Live telemetry validation: Pending
-
-
-## Repository Structure
-
-- `.github/workflows/ci.yml` - GitHub Actions workflow
-- `.gitignore` - Ignored files
-- `ci/attack_layer.json` - MITRE ATT&CK Navigator layer
-- `lab/notes.md` - Lab environment notes
-- `requirements.txt` - Python dependencies
-- `rules/powershell_encoded_command.yml` - PowerShell detection rule
-- `tests/fixtures/` - Positive and benign event fixtures
-- `tests/test_rules.py` - Python detection tests
-
-## Implemented Detection
-
-### PowerShell Encoded Command Execution
-
+### 1. PowerShell Encoded Command Execution
+- Rule: `rules/powershell_encoded_command.yml`
 - MITRE ATT&CK: T1059.001
 - Severity: Medium
-- Objective: Identify PowerShell execution using encoded command arguments.
+- Detects PowerShell execution using encoded command arguments.
+
+### 2. Windows Registry Run Keys Persistence
+- Rule: `rules/registry_run_keys.yml`
+- MITRE ATT&CK: T1547.001
+- Severity: Medium
+- Detects modifications to Windows Registry Run and RunOnce keys.
+- Uses Sysmon Event ID 13.
 
 ## Technology Stack
-
 - Python
 - Sigma
+- PyYAML
+- pytest
 - MITRE ATT&CK Navigator
 - Wazuh SIEM
+- Git and GitHub
 - GitHub Actions
-- Git
 
-## Testing
+## Repository Structure
+```text
+detection-as-code-lab/
+├── .github/workflows/ci.yml
+├── ci/attack_layer.json
+├── lab/notes.md
+├── rules/
+│   ├── powershell_encoded_command.yml
+│   └── registry_run_keys.yml
+├── tests/
+│   ├── fixtures/
+│   │   ├── encoded_command.json
+│   │   ├── benign_powershell.json
+│   │   ├── registry_run_key_positive.json
+│   │   └── registry_run_key_negative.json
+│   ├── test_rules.py
+│   └── test_registry_rule.py
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
-Run locally:
+## Testing and Validation
 
-`python -m pytest tests/ -v`
+Four simulated JSON event fixtures are used for positive and negative detection testing.
 
-Three Python tests currently pass.
+Run Python tests:
+```bash
+python -m pytest tests/ -v
+```
+Result: **6 tests passed.**
+
+Validate Sigma rules:
+```bash
+sigma check rules/powershell_encoded_command.yml rules/registry_run_keys.yml
+```
+Result: Zero errors, condition errors, or validation issues.
+
+Validate ATT&CK Navigator JSON:
+```bash
+python -m json.tool ci/attack_layer.json
+```
+
+## Continuous Integration
+
+GitHub Actions automatically:
+1. Installs Python dependencies and Sigma CLI.
+2. Validates both Sigma detection rules.
+3. Runs Python automated tests.
+4. Validates the ATT&CK Navigator JSON.
+
+Latest verified CI run: All checks passed.
 
 ## Lab Environment
+- Host: macOS on Apple Silicon.
+- SIEM server: Ubuntu VM running in VirtualBox.
+- Wazuh components: Manager, Indexer, and Dashboard.
+- Windows endpoint enrollment: Pending.
 
-- Host: macOS on Apple Silicon
-- SIEM server: Ubuntu running in VirtualBox
-- Windows endpoint enrollment: Pending
-- Live event ingestion: Pending
-
-## Limitations
-
-Current Python tests use a custom implementation to validate detection logic. Full Sigma backend validation and live Wazuh telemetry validation are pending.
+## Limitations and Future Work
+- Test events are simulated JSON fixtures, not captured production telemetry.
+- Python tests use a custom evaluator, not a full Sigma execution engine.
+- Live Windows endpoint enrollment is pending.
+- Live Wazuh event ingestion and end-to-end detection validation are pending.
+- Additional detection rules and testing scenarios will be developed.
 
 ## Scope and Safety
-
-All security simulations are intended for an isolated lab environment owned and controlled by the author.
+All security testing and simulations are intended for an isolated lab environment owned and controlled by the author.
