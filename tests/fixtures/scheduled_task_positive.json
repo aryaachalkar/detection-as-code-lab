@@ -1,0 +1,5 @@
+{
+  "EventID": 1,
+  "Image": "C:\\Windows\\System32\\schtasks.exe",
+  "CommandLine": "schtasks.exe /create /tn SystemUpdate /tr powershell.exe /sc daily"
+}

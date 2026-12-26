@@ -6,18 +6,24 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "MITRE ATT&CK mapping for PowerShell encoded command and Registry Run Keys persistence detections.",
+  "description": "MITRE ATT&CK mapping for PowerShell encoded command, Registry Run Keys persistence, and Scheduled Task creation detections.",
   "techniques": [
-    {
-      "techniqueID": "T1059.001",
-      "score": 1,
-      "comment": "Detection rule: powershell_encoded_command.yml"
-    },
-    {
-      "techniqueID": "T1547.001",
-      "score": 1,
-      "comment": "Detection rule: registry_run_keys.yml"
-    }
+  {
+    "techniqueID": "T1059.001",
+    "score": 1,
+    "comment": "Detection rule: powershell_encoded_command.yml"
+  },
+  {
+    "techniqueID": "T1547.001",
+    "score": 1,
+    "comment": "Detection rule: registry_run_keys.yml"
+  },
+  {
+    "techniqueID": "T1053.005",
+    "score": 1,
+    "comment": "Detection rule: scheduled_task_creation.yml"
+  }
+
   ],
   "gradient": {
     "colors": ["#ff6666", "#ffe766", "#8ec843"],

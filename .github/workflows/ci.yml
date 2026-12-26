@@ -26,7 +26,7 @@ jobs:
           pip install sigma-cli
 
       - name: Validate Sigma rules
-        run: sigma check rules/powershell_encoded_command.yml rules/registry_run_keys.yml
+        run: sigma check rules/
 
       - name: Run detection tests
         run: python -m pytest tests/ -v
