@@ -1,10 +1,10 @@
 title: Windows Registry Run Keys Persistence
 id: 8e4b9c21-6f3a-4d72-a1c5-9b8e7f2d1102
 status: experimental
-description: Detects modifications to Windows Registry Run keys that may be used for persistence.
+description: Detects modifications to Windows Registry Run and RunOnce keys that may be used for persistence.
 references:
   - https://attack.mitre.org/techniques/T1547/001/
-author: Arya Achalkar
+author: Arya Prakash Achalkar
 date: 2026/12/26
 tags:
   - attack.persistence
@@ -14,10 +14,11 @@ logsource:
   product: windows
 detection:
   selection:
+    EventID: 13
     TargetObject|contains:
-      - '\Software\Microsoft\Windows\CurrentVersion\Run'
-      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce'
+      - \Software\Microsoft\Windows\CurrentVersion\Run
+      - \Software\Microsoft\Windows\CurrentVersion\RunOnce
   condition: selection
 falsepositives:
-  - Legitimate software installation or updates
+  - Legitimate software installations, updaters, or MDM/Intune policy pushes
 level: medium
