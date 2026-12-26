@@ -24,6 +24,12 @@ A cybersecurity detection engineering project focused on Windows threat detectio
 - Detects modifications to Windows Registry Run and RunOnce keys.
 - Uses Sysmon Event ID 13.
 
+### 3. Suspicious Scheduled Task Creation
+- Rule: `rules/scheduled_task_creation.yml`
+- MITRE ATT&CK: T1053.005
+- Severity: Medium
+- Detects scheduled task creation using `schtasks.exe` with `/create`.
+
 ## Technology Stack
 - Python
 - Sigma

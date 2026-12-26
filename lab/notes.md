@@ -20,13 +20,18 @@
 - Uses Sysmon Event ID 13.
 - Detects modifications to Run and RunOnce registry keys.
 
+### 3. Suspicious Scheduled Task Creation
+- Sigma rule: `rules/scheduled_task_creation.yml`
+- MITRE ATT&CK: T1053.005
+- Detects scheduled task creation using schtasks.exe with /create.
+
 ## Test Development
 - Created four simulated JSON event fixtures.
 - Implemented positive and negative detection tests.
 - Created `tests/test_rules.py`.
 - Created `tests/test_registry_rule.py`.
-- Total automated tests: 6.
-- Test result: 6 passed.
+- Total automated tests: 9.
+- Test result: 9 passed.
 
 ## Sigma Validation
 - Installed Sigma CLI.
@@ -36,6 +41,7 @@
 ## MITRE ATT&CK
 - Created `ci/attack_layer.json`.
 - Added T1059.001 and T1547.001.
+— Scheduled Task creation T1053.005 
 - Validated Navigator layer JSON successfully.
 
 ## Continuous Integration
