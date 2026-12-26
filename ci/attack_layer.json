@@ -1,0 +1,28 @@
+{
+  "name": "Detection as Code Lab",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "MITRE ATT&CK mapping for PowerShell encoded command detection.",
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "comment": "Detection rule: powershell_encoded_command.yml"
+    }
+  ],
+  "gradient": {
+    "colors": ["#ff6666", "#ffe766", "#8ec843"],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Detection implemented",
+      "color": "#8ec843"
+    }
+  ]
+}
