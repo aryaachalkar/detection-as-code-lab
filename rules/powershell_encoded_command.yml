@@ -1,0 +1,26 @@
+title: PowerShell Encoded Command Execution
+id: 7d2f9d5a-8a3b-4c3e-9a4b-6f9f0e2c1101
+status: experimental
+description: Detects PowerShell execution using encoded command flags.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Arya Achalkar
+date: 2026/12/26
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\powershell.exe'
+  selection_flag:
+    CommandLine|contains:
+      - '-encodedcommand'
+      - '-enc '
+      - '-e '
+  condition: selection_img and selection_flag
+falsepositives:
+  - Administrative automation scripts using encoded PowerShell commands
+level: medium

@@ -12,5 +12,12 @@ desktop.ini
 .vscode/
 .idea/
 
-# Raw Windows event logs - retain locally
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Raw Windows event logs
 *.evtx

@@ -1,0 +1,22 @@
+title: Suspicious Scheduled Task Creation
+id: 9c7e3a21-5d4b-4f8a-b2c6-1e9d7a3f1103
+status: experimental
+description: Detects scheduled task creation that may be used for persistence.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Arya Achalkar
+date: 2026/12/26
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  condition: selection
+falsepositives:
+  - Legitimate administrative scheduled task creation
+level: medium

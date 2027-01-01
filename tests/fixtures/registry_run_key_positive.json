@@ -1,0 +1,7 @@
+{
+  "EventID": 13,
+  "EventType": "SetValue",
+  "TargetObject": "HKU\\S-1-5-21-1000\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+  "Details": "powershell.exe -w hidden -c \"IEX(...)\"",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+}
