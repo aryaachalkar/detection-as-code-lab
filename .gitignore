@@ -1,0 +1,16 @@
+﻿# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Operating system files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Raw Windows event logs - retain locally
+*.evtx

@@ -1,0 +1,18 @@
+﻿Technique: T1082
+Test: T1082-1
+Tactic: Discovery
+Test Type: Official Atomic Red Team
+Execution: Successful
+Start UTC: 2027-01-01 17:35:39.005
+End UTC: 2027-01-01 17:35:43.090
+
+Local Sysmon:
+- Event ID 1: systeminfo.exe
+- Event ID 1: reg.exe
+- Event ID 1: cmd.exe
+
+Wazuh:
+- Raw index: Confirmed
+- Processed index: Confirmed
+- Detection rule: None confirmed
+- Alert: Not confirmed
